@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENSI UP FF</title>
+<style>
+body{margin:0;background:#101010;color:white;font-family:Arial;text-align:center}
+header{background:#ff7200;padding:22px;font-size:25px;font-weight:bold}
+main{padding:20px}
+.card{background:#202020;padding:18px;border-radius:15px;margin:15px 0}
+select,button{width:100%;padding:14px;margin:9px 0;border:0;border-radius:9px;font-size:16px}
+button{background:#ff7200;color:white;font-weight:bold}
+h2{color:#ff8500}
+.result{font-size:19px;line-height:2}
+</style>
+</head>
+<body>
+<header>SENSI UP FF</header>
+<main>
+<div class="card">
+<h2>GERADOR DE SENSIBILIDADE</h2>
+<select id="marca">
+<option>Samsung</option><option>Motorola</option>
+<option>Xiaomi</option><option>Redmi</option>
+<option>POCO</option><option>iPhone</option>
+<option>Realme</option><option>Infinix</option>
+<option>OPPO</option><option>Vivo</option>
+<option>ASUS</option><option>Tecno</option>
+<option>OnePlus</option><option>Google Pixel</option>
+<option>Huawei</option>
+</select>
+<input id="modelo" placeholder="Modelo do celular"
+style="width:90%;padding:12px">
+<select id="fps">
+<option>40 FPS</option><option>60 FPS</option>
+<option>90 FPS</option><option>120 FPS</option>
+</select>
+<select id="nivel">
+<option value="baixa">Sensi baixa</option>
+<option value="media" selected>Sensi média</option>
+<option value="alta">Sensi alta</option>
+</select>
+<button onclick="gerar()">GERAR MINHA SENSI</button>
+</div>
+<div class="card result" id="resultado">
+<h2>SUA CONFIGURAÇÃO</h2>
+Escolha seu celular e gere sua sensibilidade.
+</div>
+<div class="card">
+<h2>HUD</h2>
+Sugestão: ajuste os botões de acordo com seu conforto.
+</div>
+</main>
+<script>
+function gerar(){
+let n=document.getElementById("nivel").value;
+let fps=document.getElementById("fps").value;
+let marca=document.getElementById("marca").value;
+let modelo=document.getElementById("modelo").value||"Não informado";
+let base=n==="baixa"?[75,70,65,60,50,55]:
+n==="media"?[90,85,80,75,65,70]:
+[100,95,90,85,75,80];
+let nomes=["Geral","Ponto vermelho","Mira 2x","Mira 4x","AWM","Olhadinha"];
+let html="<h2>SUA SENSI</h2>"+marca+" "+modelo+"<br>"+fps+"<br>";
+nomes.forEach((x,i)=>html+=x+": "+base[i]+"<br>");
+html+="DPI sugerido: teste entre 400 e 480<br>";
+html+="<button onclick='copiar()'>COPIAR CONFIGURAÇÃO</button>";
+document.getElementById("resultado").innerHTML=html;
+}
+function copiar(){
+let t=document.getElementById("resultado").innerText;
+navigator.clipboard.writeText(t).then(()=>alert("Configuração copiada!"));
+}
+</script>
+</body>
+</html>
